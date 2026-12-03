@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Altus Sanctuary — Breathwork Waiver &amp; Release Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#1E3A38; --surface:#234544; --surface-2:#2A504E; --sage:#8FA084; --sage-dim:#5F7259;
+    --teal:#4A8079; --gold:#C9A567; --gold-dim:#9C8253; --cream:#F3EFE5; --muted:#9BAB94;
+    --line:rgba(243,239,229,0.12); --danger:#C97F67;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--bg);color:var(--cream);font-family:'Work Sans',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:640px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
+  header.brand{text-align:center;margin:-2.5rem -1.5rem 2.5rem;padding:2.5rem 1.5rem 2rem;background:#000;}
+  .mark{width:64px;height:64px;margin:0 auto 0.75rem;display:block;}
+  header.brand h1{font-family:'Fraunces',serif;font-weight:600;font-size:2rem;letter-spacing:0.015em;color:#FFFDF8;margin:0 0 0.5rem;}
+  header.brand p.tagline{margin:0;font-size:0.78rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);}
+  header.brand p.sub{margin:0.9rem auto 0;max-width:460px;color:var(--muted);font-size:0.92rem;}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.75rem 1.5rem;margin-bottom:1.25rem;}
+  .section-label{font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-dim);margin:0 0 0.4rem;}
+  h2.section-title{font-family:'Fraunces',serif;font-weight:500;font-size:1.35rem;margin:0 0 0.6rem;}
+  p.section-desc{color:var(--muted);font-size:0.92rem;margin:0 0 1.4rem;}
+  .field{margin-bottom:1.1rem;}
+  .field label{display:block;font-size:0.82rem;color:var(--muted);margin-bottom:0.4rem;}
+  .field input{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;color:var(--cream);font-family:'Work Sans',sans-serif;font-size:0.95rem;padding:0.7rem 0.85rem;}
+  .field input:focus{outline:1.5px solid var(--gold);border-color:var(--gold);}
+  .field input[type=date]{color-scheme:dark;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media (max-width:480px){.two{grid-template-columns:1fr;}}
+  .legal h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.05rem;color:var(--gold);margin:1.6rem 0 0.4rem;}
+  .legal h3:first-child{margin-top:0;}
+  .legal p,.legal li{font-size:0.9rem;margin:0.5rem 0;}
+  .legal ul{margin:0.4rem 0 0.8rem;padding-left:1.2rem;}
+  .legal li{margin-bottom:0.3rem;}
+  .legal a{color:var(--gold);}
+  .legal .strong{font-weight:600;}
+  .consent{display:flex;gap:0.7rem;align-items:flex-start;margin-top:1rem;padding:1rem 1.1rem;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;font-size:0.85rem;line-height:1.5;cursor:pointer;}
+  .consent input{margin-top:0.2rem;width:18px;height:18px;flex-shrink:0;accent-color:var(--sage);}
+  .consent a{color:var(--gold);}
+  button.primary{font-family:'Work Sans',sans-serif;font-weight:500;font-size:0.92rem;background:var(--sage);color:#16201B;border:none;border-radius:999px;padding:0.75rem 1.7rem;cursor:pointer;transition:transform .12s ease,background .2s ease;}
+  button.primary:hover{background:#9DAF92;}
+  button.primary:active{transform:scale(0.97);}
+  button.ghost{font-family:'Work Sans',sans-serif;font-size:0.88rem;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0.7rem 1.5rem;cursor:pointer;}
+  button.ghost:hover{border-color:var(--sage-dim);color:var(--cream);}
+  .btnrow{display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;}
+  .error{color:var(--danger);font-size:0.85rem;text-align:center;margin-top:0.9rem;min-height:1em;}
+  .statusbox{text-align:center;font-size:0.88rem;padding:0.9rem 1rem;border-radius:10px;margin-bottom:1.25rem;background:var(--surface-2);color:var(--muted);border:1px solid var(--line);}
+  .statusbox.ok{color:var(--sage);border-color:rgba(143,160,132,0.4);}
+  .statusbox.bad{color:#E3A48F;border-color:rgba(201,127,103,0.4);}
+  .summary{font-size:0.9rem;color:var(--muted);text-align:center;margin:0 0 1.25rem;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <svg class="mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="72" cy="24" r="9" fill="#C9A567"/>
+      <polygon points="10,78 30,50 50,78" fill="#8FA084"/>
+      <polygon points="34,78 58,26 82,78" fill="#4A8079"/>
+      <polygon points="60,78 80,46 96,78" fill="#C9A567" opacity="0.9"/>
+    </svg>
+    <h1>Altus Sanctuary</h1>
+    <p class="tagline">Breath · Mind · Nourishment</p>
+    <p class="sub">Breathwork Waiver &amp; Release Form</p>
+    <p class="sub" style="margin-top:0.6rem;font-size:0.78rem;">This form collects personal and health information. See our <a href="https://rechjm.github.io/Altus-readiness/privacy-policy.html" style="color:var(--gold);" target="_blank" rel="noopener">Privacy Policy</a> for how it's handled.</p>
+  </header>
+  <div id="app"></div>
+</div>
+
+<script>
+const FORM_ENDPOINT = 'https://formspree.io/f/xjyrbbpq';
+const PRIVACY_URL = 'https://rechjm.github.io/Altus-readiness/privacy-policy.html';
+const WAIVER_VERSION = '2026-12-03';
+
+const INTRO = "Breathwork is a powerful practice that may involve physical, emotional, and psychological responses. While it can be deeply healing, it is not a substitute for medical or psychological treatment. By signing this form, you acknowledge the following:";
+
+const SECTIONS = [
+  {h:"1. Contraindications for Breathwork",
+   p:["Breathwork is generally safe, but certain medical conditions may increase risks. You should consult with a doctor before participating if you have any of the following conditions:"],
+   bullets:[
+    "Cardiovascular disease, including heart conditions, high blood pressure, or prior heart attacks",
+    "Epilepsy or seizure disorders",
+    "Glaucoma or detached retina",
+    "Pregnancy (particularly in later stages)",
+    "History of aneurysms (personal or family)",
+    "Recent surgery or serious physical injuries",
+    "Severe mental health conditions such as schizophrenia or psychosis",
+    "Respiratory conditions such as asthma, COPD, or other lung diseases",
+    "Any other condition that may be affected by intense breathing or emotional release"],
+   after:"If any of the above apply to you, please consult a medical professional before engaging in breathwork."},
+  {h:"2. Risks & Responsibilities",
+   p:["I understand that breathwork may result in intense physical sensations and emotional releases. It may not be suitable for individuals with the conditions listed above. I confirm that I have disclosed any relevant health conditions to my facilitator."]},
+  {h:"3. Personal Responsibility & Medical Disclaimer",
+   p:["I acknowledge that:"],
+   bullets:[
+    "I am participating voluntarily and take full responsibility for my well-being.",
+    "Breathwork is not a substitute for medical or psychological treatment. I will consult a qualified healthcare provider if needed.",
+    "If I feel discomfort, dizziness, or distress, I will stop the session and seek support."]},
+  {h:"4. Liability Waiver & Release",
+   p:["I release Altus Sanctuary, its facilitators, employees, and representatives from any claims, damages, injuries, or losses arising from my participation in breathwork sessions. I agree that:"],
+   bullets:[
+    "I assume all risks related to breathwork.",
+    "I will not hold the facilitators liable for any physical, emotional, or mental effects.",
+    "I waive my right to legal action against the facilitators and company."]},
+  {h:"5. Confidentiality & Consent",
+   p:["I understand that:"],
+   bullets:[
+    "My personal information will be kept confidential and not shared without my consent.",
+    "Any recordings or images taken during sessions will only be used with my permission."],
+   privacy:true},
+  {h:"6. Acknowledgment & Agreement",
+   p:["By signing below, I confirm that I have read, understood, and agree to the terms outlined in this waiver. I participate voluntarily and take full responsibility for my experience."]}
+];
+const PRIVACY_TEXT = "Full details of how Altus Sanctuary collects, uses, and protects your personal and health information are set out in our Privacy Policy.";
+const CONFIRM_LINE = "I confirm I have read, understood, and agree to the terms outlined above.";
+
+const state = {
+  step: 0, fullName:'', dob:'', phone:'', email:'', emergency:'', signature:'', signedDate: todayISO(), facilitator:'',
+  agree:false, consent:false, submitStatus:'idle', submitDetail:''
+};
+
+function todayISO(){
+  const d = new Date();
+  const m = String(d.getMonth()+1).padStart(2,'0');
+  const day = String(d.getDate()).padStart(2,'0');
+  return `${d.getFullYear()}-${m}-${day}`;
+}
+function fmtDate(iso){
+  if(!iso) return '';
+  const [y,m,d] = iso.split('-');
+  return `${d}/${m}/${y}`;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+const app = document.getElementById('app');
+
+function legalHtml(){
+  let h = `<p>${INTRO}</p>`;
+  SECTIONS.forEach(s=>{
+    h += `<h3>${s.h}</h3>`;
+    (s.p||[]).forEach(t=> h += `<p>${t}</p>`);
+    if(s.bullets) h += `<ul>${s.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>`;
+    if(s.after) h += `<p>${s.after}</p>`;
+    if(s.privacy) h += `<p>${PRIVACY_TEXT.replace('Privacy Policy', `<a href="${PRIVACY_URL}" target="_blank" rel="noopener">Privacy Policy</a>`)}</p>`;
+  });
+  return h;
+}
+
+function render(){ state.step === 0 ? renderForm() : renderDone(); }
+
+function renderForm(){
+  app.innerHTML = `
+    <div class="card">
+      <p class="section-label">Your details</p>
+      <h2 class="section-title">Before we begin</h2>
+      <p class="section-desc">Please complete your details, then read the waiver below.</p>
+      <div class="field"><label for="fullName">Full name</label><input type="text" id="fullName" autocomplete="name" value="${esc(state.fullName)}"></div>
+      <div class="two">
+        <div class="field"><label for="dob">Date of birth</label><input type="date" id="dob" value="${esc(state.dob)}"></div>
+        <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" autocomplete="tel" value="${esc(state.phone)}"></div>
+      </div>
+      <div class="field"><label for="email">Email</label><input type="email" id="email" autocomplete="email" value="${esc(state.email)}"></div>
+      <div class="field" style="margin-bottom:0;"><label for="emergency">Emergency contact name &amp; phone</label><input type="text" id="emergency" value="${esc(state.emergency)}" placeholder="e.g. Alex Smith, 0400 000 000"></div>
+    </div>
+
+    <div class="card legal">
+      <p class="section-label">Please read carefully before signing</p>
+      ${legalHtml()}
+    </div>
+
+    <div class="card">
+      <p class="section-label">Agreement</p>
+      <h2 class="section-title">Sign &amp; submit</h2>
+      <p class="strong" style="font-size:0.92rem;font-weight:600;margin:0 0 1.2rem;">${CONFIRM_LINE}</p>
+      <div class="field"><label for="signature">Signature (type your full name)</label><input type="text" id="signature" value="${esc(state.signature)}"></div>
+      <div class="two">
+        <div class="field"><label for="signedDate">Date</label><input type="date" id="signedDate" value="${esc(state.signedDate)}"></div>
+        <div class="field"><label for="facilitator">Facilitator's name (optional)</label><input type="text" id="facilitator" value="${esc(state.facilitator)}"></div>
+      </div>
+      <label class="consent"><input type="checkbox" id="agree" ${state.agree?'checked':''}><span>I have read and agree to the terms of this Breathwork Waiver &amp; Release Form.</span></label>
+      <label class="consent"><input type="checkbox" id="consent" ${state.consent?'checked':''}><span>I consent to Altus Sanctuary collecting and storing my personal and health information as described in the <a href="${PRIVACY_URL}" target="_blank" rel="noopener">Privacy Policy</a>. This form will be sent to Altus Sanctuary when I submit.</span></label>
+      <p class="error" id="err"></p>
+      <div class="btnrow" style="margin-top:1rem;"><button class="primary" id="submitBtn">Sign &amp; submit</button></div>
+    </div>
+  `;
+  const bind = (id,key,type)=> document.getElementById(id).addEventListener(type||'input', e=>{ state[key] = (e.target.type==='checkbox') ? e.target.checked : e.target.value; });
+  bind('fullName','fullName'); bind('dob','dob'); bind('phone','phone'); bind('email','email'); bind('emergency','emergency');
+  bind('signature','signature'); bind('signedDate','signedDate'); bind('facilitator','facilitator');
+  bind('agree','agree','change'); bind('consent','consent','change');
+  document.getElementById('submitBtn').addEventListener('click', ()=>{
+    const err = document.getElementById('err');
+    if(!state.fullName.trim()){ err.textContent='Please enter your full name.'; return; }
+    if(!state.dob){ err.textContent='Please enter your date of birth.'; return; }
+    if(!state.phone.trim()){ err.textContent='Please enter your phone number.'; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email.trim())){ err.textContent='Please enter a valid email address.'; return; }
+    if(!state.emergency.trim()){ err.textContent='Please enter an emergency contact.'; return; }
+    if(!state.signature.trim()){ err.textContent='Please type your full name as your signature.'; return; }
+    if(!state.signedDate){ err.textContent='Please enter the date.'; return; }
+    if(!state.agree){ err.textContent='Please tick to confirm you agree to the waiver.'; return; }
+    if(!state.consent){ err.textContent='Please tick the privacy consent box.'; return; }
+    state.step = 1;
+    render();
+    window.scrollTo({top:0, behavior:'smooth'});
+    submitForm();
+  });
+}
+
+function renderDone(){
+  app.innerHTML = `
+    <div class="card">
+      <p class="section-label">Submitted</p>
+      <h2 class="section-title">Your signed waiver</h2>
+      <div class="statusbox" id="submitStatus"></div>
+      <p class="summary">Signed by ${esc(state.signature)} on ${fmtDate(state.signedDate)}.<br>You can keep a copy for your records.</p>
+      <div class="btnrow">
+        <button class="primary" id="pdfBtn">Download as PDF</button>
+        <button class="ghost" id="txtBtn">Download as text file</button>
+      </div>
+    </div>
+  `;
+  updateStatus();
+  document.getElementById('pdfBtn').addEventListener('click', downloadPdf);
+  document.getElementById('txtBtn').addEventListener('click', downloadTxt);
+}
+
+function updateStatus(){
+  const el = document.getElementById('submitStatus');
+  if(!el) return;
+  el.className = 'statusbox';
+  if(state.submitStatus === 'sending'){
+    el.textContent = 'Sending your signed waiver to Altus Sanctuary…';
+  } else if(state.submitStatus === 'sent'){
+    el.classList.add('ok');
+    el.textContent = 'Thank you — your signed waiver has been sent to Altus Sanctuary.';
+  } else if(state.submitStatus === 'error'){
+    el.classList.add('bad');
+    el.innerHTML = 'We couldn\'t send your waiver. Please check your connection and <a href="#" id="retrySend" style="color:inherit;text-decoration:underline;">try again</a>, or download your copy below and email it to us.<br><small id="errDetail" style="opacity:0.8;"></small>';
+    document.getElementById('errDetail').textContent = state.submitDetail ? 'Technical detail: ' + state.submitDetail : '';
+    document.getElementById('retrySend').addEventListener('click', e=>{ e.preventDefault(); submitForm(); });
+  }
+}
+
+async function submitForm(){
+  state.submitStatus = 'sending';
+  updateStatus();
+  const payload = {
+    _subject: `Waiver signed: ${state.fullName.trim()}`,
+    name: state.fullName.trim(),
+    email: state.email.trim(),
+    phone: state.phone.trim(),
+    date_of_birth: fmtDate(state.dob),
+    emergency_contact: state.emergency.trim(),
+    signature_typed: state.signature.trim(),
+    signed_date: fmtDate(state.signedDate),
+    facilitator_name: state.facilitator.trim() || '(not given)',
+    agreed_to_waiver_terms: 'Yes',
+    consent_to_privacy_policy: 'Yes',
+    waiver_version: WAIVER_VERSION,
+    submitted_brisbane_time: new Date().toLocaleString('en-AU', {timeZone:'Australia/Brisbane'})
+  };
+  try{
+    const res = await fetch(FORM_ENDPOINT, {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify(payload)
+    });
+    if(res.ok){
+      state.submitStatus = 'sent';
+      state.submitDetail = '';
+    }else{
+      state.submitStatus = 'error';
+      let msg = '';
+      try{
+        const data = await res.json();
+        msg = (data.errors && data.errors.map(x=>x.message || x.code).join('; ')) || data.error || '';
+      }catch(_){}
+      state.submitDetail = `HTTP ${res.status}${msg ? ' - ' + msg : ''}`;
+    }
+  }catch(e){
+    state.submitStatus = 'error';
+    state.submitDetail = 'Network error - ' + (e && e.message ? e.message : 'request blocked or offline');
+  }
+  updateStatus();
+}
+
+function safeFileBase(){
+  const safeName = state.fullName ? state.fullName.replace(/[^a-z0-9]+/gi,'-').toLowerCase() : 'client';
+  return `altus-sanctuary-waiver-${safeName}-${state.signedDate || todayISO()}`;
+}
+
+function plainSections(){
+  const out = [];
+  SECTIONS.forEach(s=>{
+    out.push({type:'h', text:s.h});
+    (s.p||[]).forEach(t=> out.push({type:'p', text:t}));
+    (s.bullets||[]).forEach(b=> out.push({type:'b', text:b}));
+    if(s.after) out.push({type:'p', text:s.after});
+    if(s.privacy) out.push({type:'p', text:`${PRIVACY_TEXT} Available at ${PRIVACY_URL}`});
+  });
+  return out;
+}
+
+function downloadTxt(){
+  const L = [];
+  L.push('ALTUS SANCTUARY — BREATHWORK WAIVER & RELEASE FORM');
+  L.push('='.repeat(52));
+  L.push('');
+  L.push(`Full name: ${state.fullName}`);
+  L.push(`Date of birth: ${fmtDate(state.dob)}`);
+  L.push(`Phone: ${state.phone}`);
+  L.push(`Email: ${state.email}`);
+  L.push(`Emergency contact: ${state.emergency}`);
+  L.push('');
+  L.push(INTRO);
+  L.push('');
+  plainSections().forEach(i=>{
+    if(i.type==='h'){ L.push(''); L.push(i.text); }
+    else if(i.type==='b'){ L.push(`  - ${i.text}`); }
+    else { L.push(i.text); }
+  });
+  L.push('');
+  L.push(CONFIRM_LINE);
+  L.push('');
+  L.push(`Signature (typed): ${state.signature}`);
+  L.push(`Date: ${fmtDate(state.signedDate)}`);
+  if(state.facilitator.trim()) L.push(`Facilitator: ${state.facilitator}`);
+  const blob = new Blob([L.join('\n')], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `${safeFileBase()}.txt`;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function downloadPdf(){
+  try{
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({unit:'pt', format:'a4'});
+    const pageW = doc.internal.pageSize.getWidth();
+    const margin = 48;
+    const maxW = pageW - margin*2;
+
+    const logoScale = 0.5, logoW = 100*logoScale, originX = pageW/2 - logoW/2, originY = 26, pad = 10;
+    doc.setFillColor(0,0,0);
+    doc.roundedRect(originX-pad, originY-pad, logoW+pad*2, logoW+pad*2, 6, 6, 'F');
+    const pt = (x,y)=>[originX + x*logoScale, originY + y*logoScale];
+    doc.setFillColor(201,165,103); doc.circle(...pt(72,24), 9*logoScale, 'F');
+    doc.setFillColor(143,160,132); doc.triangle(...pt(10,78), ...pt(30,50), ...pt(50,78), 'F');
+    doc.setFillColor(74,128,121); doc.triangle(...pt(34,78), ...pt(58,26), ...pt(82,78), 'F');
+    doc.setFillColor(201,165,103); doc.triangle(...pt(60,78), ...pt(80,46), ...pt(96,78), 'F');
+
+    let y = originY + logoW + pad + 22;
+    function addLine(text, o={}){
+      const size=o.size||10, gap=o.gap||14, bold=o.bold||false, color=o.color||[30,30,30], align=o.align||'left', indent=o.indent||0;
+      doc.setFont('helvetica', bold?'bold':'normal'); doc.setFontSize(size); doc.setTextColor(color[0],color[1],color[2]);
+      doc.splitTextToSize(text, maxW - indent).forEach(line=>{
+        if(y > 780){ doc.addPage(); y = 60; }
+        const x = align==='center' ? pageW/2 : margin + indent;
+        doc.text(line, x, y, {align});
+        y += gap;
+      });
+    }
+    addLine('Altus Sanctuary', {size:20, bold:true, gap:26, color:[74,128,121], align:'center'});
+    addLine('Breathwork Waiver & Release Form', {size:13, gap:24, color:[100,100,100], align:'center'});
+    addLine(`Full name: ${state.fullName}`, {gap:15});
+    addLine(`Date of birth: ${fmtDate(state.dob)}`, {gap:15});
+    addLine(`Phone: ${state.phone}`, {gap:15});
+    addLine(`Email: ${state.email}`, {gap:15});
+    addLine(`Emergency contact: ${state.emergency}`, {gap:22});
+    addLine(INTRO, {gap:14}); y += 6;
+    plainSections().forEach(i=>{
+      if(i.type==='h'){ y += 6; addLine(i.text, {size:11, bold:true, gap:16, color:[74,128,121]}); }
+      else if(i.type==='b'){ addLine('\u2022 ' + i.text, {indent:10}); }
+      else { addLine(i.text); }
+    });
+    y += 10;
+    addLine(CONFIRM_LINE, {bold:true, gap:20});
+    addLine(`Signature (typed): ${state.signature}`, {bold:true, gap:16});
+    addLine(`Date: ${fmtDate(state.signedDate)}`, {gap:16});
+    if(state.facilitator.trim()) addLine(`Facilitator: ${state.facilitator}`, {gap:16});
+    doc.save(`${safeFileBase()}.pdf`);
+  }catch(e){
+    alert("Couldn't generate the PDF. Please try the text file download instead.");
+  }
+}
+
+render();
+</script>
+</body>
+</html>
