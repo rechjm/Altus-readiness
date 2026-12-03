@@ -143,6 +143,20 @@
     color: #241512;
   }
 
+  .consent{
+    display:flex; gap:0.7rem; align-items:flex-start;
+    margin-top:1.5rem; padding:1rem 1.1rem;
+    background: var(--surface-2); border:1px solid var(--line); border-radius:10px;
+    font-size:0.85rem; color: var(--cream); line-height:1.5; cursor:pointer;
+  }
+  .consent input{margin-top:0.2rem; width:18px; height:18px; flex-shrink:0; accent-color: var(--sage);}
+  .consent a{color: var(--gold);}
+  .statusbox{
+    text-align:center; font-size:0.85rem; padding:0.8rem 1rem; border-radius:10px; margin-bottom:1.25rem;
+    background: var(--surface-2); color: var(--muted); border:1px solid var(--line);
+  }
+  .statusbox.ok{color: var(--sage); border-color: rgba(143,160,132,0.4);}
+  .statusbox.bad{color:#E3A48F; border-color: rgba(201,127,103,0.4);}
   button.primary{
     font-family:'Work Sans', sans-serif;
     font-weight: 500;
@@ -256,7 +270,7 @@
 
   <header class="brand">
     <svg class="mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="58" cy="14" r="9" fill="#C9A567"/>
+      <circle cx="72" cy="24" r="9" fill="#C9A567"/>
       <polygon points="10,78 30,50 50,78" fill="#8FA084"/>
       <polygon points="34,78 58,26 82,78" fill="#4A8079"/>
       <polygon points="60,78 80,46 96,78" fill="#C9A567" opacity="0.9"/>
@@ -264,6 +278,7 @@
     <h1>Altus Sanctuary</h1>
     <p class="tagline">Breath · Mind · Nourishment</p>
     <p class="sub">Contraindications & safety screening — hyperventilation breathwork practices come with specific contraindications that may render them unsuitable or unsafe for certain individuals.</p>
+    <p class="sub" style="margin-top:0.6rem; font-size:0.78rem;">This screening collects health information to guide your session. See our <a href="https://www.altussanctuary.com.au/privacy-policy" style="color:var(--gold);" target="_blank" rel="noopener">Privacy Policy</a> for how it's handled.</p>
   </header>
 
   <div class="card" id="cardArea"></div>
@@ -287,6 +302,10 @@ const QUESTIONS = [
 const state = {
   step: 0, // 0 = intake, 1 = results
   clientName: '',
+  clientEmail: '',
+  consent: false,
+  submitStatus: 'idle', // idle | sending | sent | error
+  submitDetail: '',
   answers: new Array(QUESTIONS.length).fill(null) // true = Yes, false = No
 };
 
@@ -305,15 +324,25 @@ function renderForm(){
       <label for="cName">Client name</label>
       <input type="text" id="cName" value="${state.clientName}" placeholder="e.g. Sarah Thompson">
     </div>
+    <div class="gate-field">
+      <label for="cEmail">Email address</label>
+      <input type="email" id="cEmail" value="${state.clientEmail}" placeholder="you@example.com">
+    </div>
 
     <div id="qlist"></div>
+    <label class="consent">
+      <input type="checkbox" id="consent" ${state.consent ? 'checked' : ''}>
+      <span>I consent to Altus Sanctuary collecting and storing this health information to assess my suitability for breathwork, as described in the <a href="https://www.altussanctuary.com.au/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>. My answers will be sent to Altus Sanctuary when I submit.</span>
+    </label>
     <p class="error" id="err"></p>
     <div class="navrow" style="justify-content:center;">
-      <button class="primary" id="seeResults">See summary</button>
+      <button class="primary" id="seeResults">Submit &amp; see summary</button>
     </div>
   `;
 
   document.getElementById('cName').addEventListener('input', e=>{ state.clientName = e.target.value; });
+  document.getElementById('cEmail').addEventListener('input', e=>{ state.clientEmail = e.target.value; });
+  document.getElementById('consent').addEventListener('change', e=>{ state.consent = e.target.checked; });
 
   const qlist = document.getElementById('qlist');
   qlist.innerHTML = QUESTIONS.map((q,i)=>`
@@ -339,13 +368,18 @@ function renderForm(){
   });
 
   document.getElementById('seeResults').addEventListener('click', ()=>{
+    const err = document.getElementById('err');
+    if(!state.clientName.trim()){ err.textContent = 'Please enter your name.'; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.clientEmail.trim())){ err.textContent = 'Please enter a valid email address.'; return; }
     if(state.answers.some(a=>a===null)){
-      document.getElementById('err').textContent = 'Please answer every question before continuing.';
+      err.textContent = 'Please answer every question before continuing.';
       return;
     }
+    if(!state.consent){ err.textContent = 'Please tick the consent box to continue.'; return; }
     state.step = 1;
     render();
     window.scrollTo({top:0, behavior:'smooth'});
+    submitForm();
   });
 }
 
@@ -362,6 +396,8 @@ function renderResults(){
     <p class="section-label">Screening summary</p>
     <h2 class="section-title">Results</h2>
     ${state.clientName ? `<p class="section-desc">Client: ${state.clientName}</p>` : ''}
+
+    <div class="statusbox" id="submitStatus"></div>
 
     <div style="text-align:center;">
       <span class="resultbadge ${clear ? 'clear' : 'flagged'}">${clear ? 'No contraindications flagged' : `${flagged.length} item${flagged.length===1?'':'s'} flagged`}</span>
@@ -386,21 +422,81 @@ function renderResults(){
     </div>
 
     <div class="navrow" style="justify-content:center; margin-top:1.25rem;">
-      <button class="ghost" id="backBtn">Back to form</button>
       <button class="ghost" id="restartBtn">Start over</button>
     </div>
   `;
 
+  updateStatus();
   document.getElementById('pdfBtn').addEventListener('click', downloadPdf);
   document.getElementById('txtBtn').addEventListener('click', downloadTxt);
-  document.getElementById('backBtn').addEventListener('click', ()=>{ state.step = 0; render(); window.scrollTo({top:0, behavior:'smooth'}); });
   document.getElementById('restartBtn').addEventListener('click', ()=>{
     state.step = 0;
     state.clientName = '';
+    state.clientEmail = '';
+    state.consent = false;
+    state.submitStatus = 'idle';
     state.answers = new Array(QUESTIONS.length).fill(null);
     render();
     window.scrollTo({top:0, behavior:'smooth'});
   });
+}
+
+const FORM_ENDPOINT = 'https://formspree.io/f/xbgyrrab';
+
+function updateStatus(){
+  const el = document.getElementById('submitStatus');
+  if(!el) return;
+  el.className = 'statusbox';
+  if(state.submitStatus === 'sending'){
+    el.textContent = 'Sending your responses to Altus Sanctuary…';
+  } else if(state.submitStatus === 'sent'){
+    el.classList.add('ok');
+    el.textContent = 'Thank you — your responses have been sent to Altus Sanctuary.';
+  } else if(state.submitStatus === 'error'){
+    el.classList.add('bad');
+    el.innerHTML = 'We couldn\'t send your responses. Please check your connection and <a href="#" id="retrySend" style="color:inherit; text-decoration:underline;">try again</a>, or download your summary below and email it to us.<br><small id="errDetail" style="opacity:0.8;"></small>';
+    document.getElementById('errDetail').textContent = state.submitDetail ? 'Technical detail: ' + state.submitDetail : '';
+    document.getElementById('retrySend').addEventListener('click', e=>{ e.preventDefault(); submitForm(); });
+  }
+}
+
+async function submitForm(){
+  state.submitStatus = 'sending';
+  updateStatus();
+  const flagged = flaggedIndexes();
+  const payload = {
+    _subject: `Contraindications screening: ${state.clientName.trim()}${flagged.length ? ` (${flagged.length} flagged)` : ' (none flagged)'}`,
+    name: state.clientName.trim(),
+    email: state.clientEmail.trim(),
+    result: flagged.length ? `${flagged.length} item(s) flagged` : 'No contraindications flagged',
+    flagged_items: flagged.length ? flagged.map(i => `${i+1}. ${QUESTIONS[i]}`).join('\n') : 'None',
+    consent_to_privacy_policy: 'Yes',
+    submitted_brisbane_time: new Date().toLocaleString('en-AU', {timeZone:'Australia/Brisbane'})
+  };
+  QUESTIONS.forEach((q,i)=>{ payload[`q${String(i+1).padStart(2,'0')}`] = `${q} — ${state.answers[i] ? 'YES' : 'No'}`; });
+  try{
+    const res = await fetch(FORM_ENDPOINT, {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify(payload)
+    });
+    if(res.ok){
+      state.submitStatus = 'sent';
+      state.submitDetail = '';
+    }else{
+      state.submitStatus = 'error';
+      let msg = '';
+      try{
+        const data = await res.json();
+        msg = (data.errors && data.errors.map(x=>x.message || x.code).join('; ')) || data.error || '';
+      }catch(_){}
+      state.submitDetail = `HTTP ${res.status}${msg ? ' - ' + msg : ''}`;
+    }
+  }catch(e){
+    state.submitStatus = 'error';
+    state.submitDetail = 'Network error - ' + (e && e.message ? e.message : 'request blocked or offline');
+  }
+  updateStatus();
 }
 
 function safeFileBase(){
@@ -419,6 +515,7 @@ function downloadTxt(){
   lines.push('='.repeat(52));
   lines.push('');
   if(state.clientName) lines.push(`Client: ${state.clientName}`);
+  if(state.clientEmail) lines.push(`Email: ${state.clientEmail}`);
   lines.push(`Date: ${dateStr}`);
   lines.push('');
   lines.push(clear ? 'RESULT: No contraindications flagged.' : `RESULT: ${flagged.length} item(s) flagged.`);
@@ -474,7 +571,7 @@ function downloadPdf(){
     doc.roundedRect(originX - pad, originY - pad, logoW + pad*2, logoW + pad*2, 6, 6, 'F');
     function pt(x,y){ return [originX + x*logoScale, originY + y*logoScale]; }
     doc.setFillColor(201,165,103);
-    doc.circle(...pt(58,14), 9*logoScale, 'F');
+    doc.circle(...pt(72,24), 9*logoScale, 'F');
     doc.setFillColor(143,160,132);
     doc.triangle(...pt(10,78), ...pt(30,50), ...pt(50,78), 'F');
     doc.setFillColor(74,128,121);
@@ -506,6 +603,7 @@ function downloadPdf(){
     addLine('Contraindications & Safety Screening', {size:13, gap:22, color:[100,100,100], align:'center'});
     y += 6;
     if(state.clientName) addLine(`Client: ${state.clientName}`, {size:11, gap:16});
+    if(state.clientEmail) addLine(`Email: ${state.clientEmail}`, {size:11, gap:16});
     addLine(`Date: ${dateStr}`, {size:11, gap:22});
 
     addLine(clear ? 'Result: No contraindications flagged' : `Result: ${flagged.length} item(s) flagged`,
